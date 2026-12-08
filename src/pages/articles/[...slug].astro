@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles', ({ data }) => !data.draft);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const dir = d.lang === 'ar' ? 'rtl' : 'ltr';
+const fmt = (x: Date) => x.toISOString().slice(0, 10);
+---
+<Base title={`${d.title} | Technix Ar`} description={d.description}>
+  <article class="post" dir={dir} lang={d.lang}>
+    <a class="back" href="/articles/" data-i="back">العودة إلى المقالات</a>
+    <h1>{d.title}</h1>
+    <div class="meta"><span class="tag">{d.tag}</span><span>{fmt(d.date)}</span></div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

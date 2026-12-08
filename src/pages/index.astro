@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = all.slice(0, 3);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="Technix Ar | تعلّم لينكس للمبتدئين">
+  <div class="wrap">
+    <div class="hero">
+      <h1><span data-i="h1a">تعلّم</span> <em data-i="h1b">لينكس</em> <span data-i="h1c" set:html="من الصفر<br>بالعربي وبأسلوب بسيط" /></h1>
+      <p data-i="hero_p">شروحات عملية للمبتدئين: التثبيت، الأوامر الأساسية، إدارة الملفات والشبكات، ونصائح تفيدك في عملك ودراستك.</p>
+      <div class="term"><b>user@technix</b>:~$ sudo apt update<br /><b>user@technix</b>:~$ echo "Hello Linux"</div>
+      <a class="btn" href="#path" data-i="btn_start">ابدأ التعلّم</a>
+      <a class="btn alt" href="#join" data-i="btn_sub">اشترك في النشرة</a>
+    </div>
+
+    <section id="path">
+      <h2 data-i="path_h">مسار المبتدئ</h2>
+      <p class="sub" data-i="path_s">ست خطوات مرتبة تنقلك من الصفر إلى الاستخدام اليومي.</p>
+      <div class="grid">
+        <div class="card"><div class="n">01</div><h3 data-i="s1t">ما هو لينكس؟</h3><p data-i="s1p">الفرق بين النواة والتوزيعات، ولماذا يستخدمه المحترفون والخوادم.</p></div>
+        <div class="card"><div class="n">02</div><h3 data-i="s2t">اختيار توزيعة</h3><p data-i="s2p">Ubuntu وMint وFedora: أيها يناسبك كمبتدئ؟</p></div>
+        <div class="card"><div class="n">03</div><h3 data-i="s3t">التثبيت والتجربة</h3><p data-i="s3p">جرّبه على جهاز افتراضي أو USB دون أن تخسر نظامك الحالي.</p></div>
+        <div class="card"><div class="n">04</div><h3 data-i="s4t">الأوامر الأساسية</h3><p data-i="s4p">ls, cd, cp, mv, rm, nano وغيرها مع أمثلة عملية.</p></div>
+        <div class="card"><div class="n">05</div><h3 data-i="s5t">الصلاحيات والمستخدمون</h3><p data-i="s5p">chmod وchown وsudo بطريقة مفهومة.</p></div>
+        <div class="card"><div class="n">06</div><h3 data-i="s6t">الشبكات والخوادم</h3><p data-i="s6p">SSH وإعداد خادم بسيط، وهي بوابتك للعمل الاحترافي.</p></div>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <h2 data-i="les_h">أحدث المقالات</h2>
+      <p class="sub" data-i="les_s">أحدث ما نُشر في Technix Ar.</p>
+      <div class="grid">
+        {latest.map((a) => (
+          <a class="card" href={`/articles/${a.id}/`}>
+            <span class="tag">{a.data.tag}</span>
+            <h3>{a.data.title}</h3>
+            <p>{a.data.description}</p>
+            <div class="date">{fmt(a.data.date)}</div>
+          </a>
+        ))}
+      </div>
+      <div class="more"><a class="btn alt" href="/articles/" data-i="all">كل المقالات</a></div>
+    </section>
+
+    <section id="tools">
+      <h2 data-i="tool_h">أدوات وموارد</h2>
+      <p class="sub" data-i="tool_s">كتب ودورات واستضافة أنصح بها.</p>
+      <div class="grid">
+        <div class="card"><h3 data-i="t1t">كتب ومراجع</h3><p data-i="t1p">قائمة مختارة لتعلّم لينكس والشبكات.</p></div>
+        <div class="card"><h3 data-i="t2t">استضافة VPS للتجربة</h3><p data-i="t2p">جرّب لينكس على خادم حقيقي بتكلفة بسيطة.</p></div>
+        <div class="card"><h3 data-i="t3t">دورات مدفوعة</h3><p data-i="t3p">دورات موصى بها لمن يريد التعمق.</p></div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="news">
+        <h2 data-i="news_h">نشرة Technix Ar</h2>
+        <p class="sub" style="margin:0" data-i="news_s">درس لينكس أسبوعي مختصر على بريدك.</p>
+        <!-- استبدل action برابط نموذج MailerLite أو Buttondown أو Brevo -->
+        <form action="#" method="post">
+          <input type="email" placeholder="بريدك الإلكتروني" data-ph="email" required />
+          <button type="submit" data-i="news_b">اشترك</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="card author">
+        <div class="av">AK</div>
+        <div>
+          <h3 data-i="au_t">عن صاحب المشروع</h3>
+          <p data-i="au_p">أحمد خالد، مهندس اتصالات بخبرة أكثر من 13 عاماً، أشارك ما أتعلمه عن لينكس بالعربية.</p>
+          <a href="https://www.linkedin.com/in/ahmed-khalid-abdalrhaim-14772564/" target="_blank" rel="noopener" style="color:var(--acc)">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

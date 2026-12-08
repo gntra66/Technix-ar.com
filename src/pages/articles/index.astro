@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="المقالات | Technix Ar" description="كل دروس Technix Ar لتعلّم لينكس للمبتدئين.">
+  <div class="wrap">
+    <section>
+      <h2 data-i="art_h">المقالات</h2>
+      <p class="sub" data-i="art_s">كل دروس Technix Ar مرتبة من الأحدث.</p>
+      {all.length === 0 && <p class="sub" data-i="none">لا توجد مقالات بعد.</p>}
+      <div class="grid">
+        {all.map((a) => (
+          <a class="card" href={`/articles/${a.id}/`}>
+            <span class="tag">{a.data.tag}</span>
+            <h3>{a.data.title}</h3>
+            <p>{a.data.description}</p>
+            <div class="date">{fmt(a.data.date)}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
