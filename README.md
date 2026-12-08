@@ -1,7 +1,7 @@
 # Technix Ar
 
-## إضافة مقال جديد
-1. افتح المجلد `src/content/articles/` في GitHub.
+## معلومات الموقع 
+1. تم إنشاء هذا الموقع بتاريخ 8/12/2026 بمساعدة clude 
 2. اضغط Add file ثم Create new file.
 3. اكتب اسم الملف بحروف إنجليزية وشرطات، مثل: `ssh-for-beginners.md`
 4. الصق محتوى `ARTICLE-TEMPLATE.md` واكتب مقالك.
